@@ -4,9 +4,11 @@ This project has been initiated to provide new ways of expressing web page eleme
 
 # The Challenge
 
-For those readers who are up-to date with current technologies on locator strategies and in general ways of accessing web page elements I can only remind some of existing solutions that in my work were not sophisticated enough to use them in production applications/tests.In my work most challenging so far was encapsulation of quite complex locators into simply looking accessors, preferably parametrized. There is already solution called PageObjects from Google, which allows software engineers to express Web Page structure for use with Unit Tests and not only (page scrapping too). However when I looked closer at it I discovered some deficiencies in possible strategies that user can apply, especially in case of complex locators and heavily anynchronous ajax pages.
+For those readers who are up-to date with current technologies on locator strategies and in general ways of accessing web page elements I can only remind some of existing solutions that in my work were not sophisticated enough to use them in production applications/tests.In my work most challenging so far was encapsulation of quite complex locators into simply looking accessors, preferably parametrized. There is already solution called PageObjects from Google [a great reading here](http://martinfowler.com/bliki/PageObject.html), which allows software engineers to express Web Page structure for use with Unit Tests and not only (page scrapping too). However when I looked closer at it I discovered some deficiencies in possible strategies that user can apply, especially in case of complex locators and heavily anynchronous ajax pages.
 
 The problem was time when exactly elements can be accessed on page, and no - lazy evaluation was not enough in real life scenarios that I saw on my own during work on various projects.
+
+To fill in the gap that I think exists there I decided to make a small contribution in form of another DSL for solving some of problems that are not solvable using only page objects pattern.
 
 # The Idea
 
