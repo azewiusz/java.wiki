@@ -87,3 +87,21 @@ public class SchoolType_LBL<T> {
     }       
 }
 ```
+Furthermore there will be generated a separate top class for entire view where our field will be just a class property of type as specified above:
+```
+public class NK_HOME_PAGE {
+/** SchoolType Locator Function: //a[text()='$#schoolType#$' and contains(@href,'/confirmed')] */
+ public SchoolType_LBL<java.lang.String> SchoolType = new SchoolType_LBL<java.lang.String>("//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]"); 
+  public NK_HOME_PAGE(){};
+
+
+/**
+* Opens specified view using declared parameters
+*/
+ public void openView( WebDriver driver  )
+{
+}
+}
+```
+
+Please take a note that above openView method is not used, it is just leftover from prototyping phase of language.
