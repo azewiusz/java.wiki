@@ -88,7 +88,7 @@ public class SchoolType_LBL<T> {
 }
 ```
 Furthermore there will be generated a separate top class for entire view where our field will be just a class property of type as specified above:
-```
+```java
 public class NK_HOME_PAGE {
 /** SchoolType Locator Function: //a[text()='$#schoolType#$' and contains(@href,'/confirmed')] */
  public SchoolType_LBL<java.lang.String> SchoolType = new SchoolType_LBL<java.lang.String>("//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]"); 
