@@ -105,3 +105,11 @@ public class NK_HOME_PAGE {
 ```
 
 Please take a note that above openView method is not used, it is just leftover from prototyping phase of language.
+Now, how accessing of locator code would look like wiht WebDriver context? see below:
+```java
+ NK_HOME_PAGE nk = new NK_HOME_PAGE();              
+ driver.findElement(nk.SchoolLocator.getLocator("ground school"));
+                
+```
+
+Notice this is cleaner than using raw xpath with concatenation somewhere in the middle of the xpath. 
