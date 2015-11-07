@@ -92,15 +92,9 @@ Furthermore there will be generated a separate top class for entire view where o
 public class NK_HOME_PAGE {
 /** SchoolType Locator Function: //a[text()='$#schoolType#$' and contains(@href,'/confirmed')] */
  public SchoolType_LBL<java.lang.String> SchoolType = new SchoolType_LBL<java.lang.String>("//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]"); 
-  public NK_HOME_PAGE(){};
+  
+public NK_HOME_PAGE(){};
 
-
-/**
-* Opens specified view using declared parameters
-*/
- public void openView( WebDriver driver  )
-{
-}
 }
 ```
 
