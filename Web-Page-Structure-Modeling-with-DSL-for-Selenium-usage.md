@@ -17,21 +17,12 @@ I named the elements and built prototype language for expressing Web Page View. 
 
 Below is an example of a model file which represents one view on a Facebook like portal of nk.pl. This has been prepared to show by example some complex structures that can be expressed using the language.
 
-(NK_HOME_PAGE){
-/**
+    (NK_HOME_PAGE){
+    /**
 	Definition of Home Page elements (maximal set)
-**/
-Login:TXT(id=''login_login'');
-Password:TXT(id=''login_pass'');
-LoginButton:BTN(cssSelector=''button.login_button'');
-Spolecznosci:LBL(xpath=''//*[@id='page_menu_spolecznosci']/a'');
-Szkoly:LBL(xpath=''//a[text()='Szkoły']'');
-
-MiastoInput:TXT(id=''form2_city'');
-FindMiastoBTN:BTN(cssSelector=''html.nktalk body div#body_id div#page div#page_content.clearfix div#content_main div#country div.grid_box.dark_box div.content div#quick_search div.inline_form form#form2 button.simple_button.simple_button_small'');
-Cities:LBL(xpath=''//table[@class='cities list']/tbody/tr[$#city_no_plus1#$]/td[$#city_property_no_up_to_3#$]/a'');
-SchoolType:LBL(xpath=''//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]'');
-SchoolListCount:LBL(xpath=''//ul[@class='schools list']//li'');
-SchoolName:LBL(xpath=''//ul[@class='schools list']/li[$#index#$]//div[@class='school_name']/a'');
-SchoolHref:LBL(xpath=''//ul[@class='schools list']/li[$#index#$]//div[@class='school_name']/a'');
+    **/
+    Login:TXT(id=''login_login'');
+    Password:TXT(id=''login_pass'');
+    LoginButton:BTN(cssSelector=''button.login_button'');
+    Spolecznosci:LBL(xpath=''//*[@id='page_menu_spolecznosci']/a'');
         }
