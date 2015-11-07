@@ -18,11 +18,38 @@ I named the elements and built prototype language for expressing Web Page View. 
 Below is an example of a model file which represents one view on a Facebook like portal of nk.pl. This has been prepared to show by example some complex structures that can be expressed using the language.
 
     (NK_HOME_PAGE){
-    /**
+      /**
 	Definition of Home Page elements (maximal set)
-    **/
-    Login:TXT(id=''login_login'');
-    Password:TXT(id=''login_pass'');
-    LoginButton:BTN(cssSelector=''button.login_button'');
-    Spolecznosci:LBL(xpath=''//*[@id='page_menu_spolecznosci']/a'');
+      **/
+      Login:TXT(id=''login_login'');
+      Password:TXT(id=''login_pass'');
+      LoginButton:BTN(cssSelector=''button.login_button'');
+      Spolecznosci:LBL(xpath=''//*[@id='page_menu_spolecznosci']/a'');
         }
+
+In braces we define view name for which we will be defining elements, name should consist of ( 'a'..'z' | 'A'..'Z' | '0'..'9' | '_' | '|')+, in general that should result in a valid Java class name.
+In file there are permitted comments in /** A comment **/. Locators are typed similarly to class fields.
+First goes id of field e.g. Login, then after separator : goes field type specifier (this will turn into class name). Permitted are following types of fields: 
+
+    DDL - Drop Down Box
+    LBL - Label
+    TXT - Text field
+    BTN - Button
+    CHB - Checkbox
+    RBN - unknown type
+
+These types are abstract ones, they are used in final java generated code to help indicate type of target field to end user, they do not have effect on target type of WebDriver locator/field except that will be represented as distinct classes with identical structure.
+
+After type declaration in another braces we have locator definition, first goes locator type, this is important as will result in appropriate selection of By locator strategy in target Java class.
+Available locator types are:
+
+    id
+    cssSelector
+    xpath
+    className
+    linkText
+    name
+    partialLinkText
+    tagName
+
+
