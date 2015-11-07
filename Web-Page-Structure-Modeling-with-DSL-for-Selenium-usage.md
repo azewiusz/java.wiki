@@ -52,8 +52,8 @@ Available locator types are:
     partialLinkText
     tagName
 
-After locator type declaration goes =, then goes ''LOCATOR TEXT'', I chosed to use '' as it does not collide with xpath locators, we only need to remember to use double quotes in string literals in locator bodies.
-Locators can contain special placeholders - $#parameter#$ , you can use as many as you want to define place in locator where custom parameter should be injected during execution, such named parameters will be turned into method parameters in Java.
+After locator type declaration goes =, then goes ''LOCATOR TEXT'', I chose to use '' as it does not collide with xpath locators, we only need to remember to use prefferably double quotes in string literals in locator bodies.
+Locators can contain special placeholders - $#parameter#$ , you can use as many as you want to define place in locator where custom parameter should be injected during execution, such named parameters will be turned into java.lang.String method parameters in Java.
 
 Example placeholder in xpath locator:
 ```java
@@ -105,11 +105,49 @@ public class NK_HOME_PAGE {
 ```
 
 Please take a note that above openView method is not used, it is just leftover from prototyping phase of language.
-Now, how accessing of locator code would look like wiht WebDriver context? see below:
+Now, how accessing of locator code would look like with WebDriver context? see below:
 ```java
  NK_HOME_PAGE nk = new NK_HOME_PAGE();              
  driver.findElement(nk.SchoolLocator.getLocator("ground school"));
                 
 ```
 
-Notice this is cleaner than using raw xpath with concatenation somewhere in the middle of the xpath. 
+Notice this is cleaner than using raw xpath with concatenation somewhere in the middle of the xpath.
+Additionally when using nk.* auto-completion features of modern IDE will suggest locators enriched with description that comes from JavaDoc added to each locator to express target expression literal like cssSelector or tagName.
+
+
+# Project Setup
+
+In order to use mentioned prototype language to define page, and apply generated Classes to real life code we need to set up basic Maven project with reference to plugin hosted in this java repository - a Maven Mojo that generates sources for specified language file. You need to check out project and compile it locally with e.g. NetBeans so it will become available in your local maven repository.
+
+## Configuration of plugin
+
+The Maven plugin is configured through the pom.xml file, an example configuration section is below:
+
+```xml
+<build>
+        <plugins>
+            <plugin>
+                <groupId>com.pageobjects2</groupId>
+                <artifactId>pageobjects2-mojo</artifactId>
+                <version>1.0</version>
+                <configuration>
+                    <files>
+                        <property>
+                            <name>nk_test.txt</name>
+                            <value>com.scripter.nk</value>
+                        </property>
+                    </files>                   
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>pageobjects2</id>
+                        <goals>
+                            <goal>pageobjects2</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+```
+You can define as many language files as you want, but these need to be separated into distinct packages, therefore for defining such many language files for compilation there is a properties list where key value becomes file name and value is package name, default output directory for generated sources will be ``${basedir}/target/generated-sources/viewmodels``
+ 
