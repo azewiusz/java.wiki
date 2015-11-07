@@ -56,12 +56,12 @@ After locator type declaration goes =, then goes ''LOCATOR TEXT'', I chosed to u
 Locators can contain special placeholders - $#parameter#$ , you can use as many as you want to define place in locator where custom parameter should be injected during execution, such named parameters will be turned into method parameters in Java.
 
 Example placeholder in xpath locator:
-
-    SchoolType:LBL(xpath=''//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]'');
-
+```java
+SchoolType:LBL(xpath=''//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]'');
+```
 Above locator will turn into Java class as below:
 
-```
+```java
 package com.scripter.nk.custom;
 import com.po.pageobjects.*;
 import java.util.HashMap;
