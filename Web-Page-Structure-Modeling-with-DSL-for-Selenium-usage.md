@@ -52,4 +52,9 @@ Available locator types are:
     partialLinkText
     tagName
 
+After locator type declaration goes =, then goes ''LOCATOR TEXT'', I chosed to use '' as it does not collide with xpath locators, we only need to remember to use double quotes in string literals in locator bodies.
+Locators can contain special placeholders - $#parameter#$ , you can use as many as you want to define place in locator where custom parameter should be injected during execution, such named parameters will be turned into method parameters in Java.
 
+Example placeholder in xpath locator:
+
+    SchoolType:LBL(xpath=''//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]'');
