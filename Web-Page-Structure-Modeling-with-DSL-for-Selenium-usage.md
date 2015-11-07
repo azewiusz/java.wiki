@@ -149,5 +149,5 @@ The Maven plugin is configured through the pom.xml file, an example configuratio
                 </executions>
             </plugin>
 ```
-You can define as many language files as you want, but these need to be separated into distinct packages, therefore for defining such many language files for compilation there is a properties list where key value becomes file name and value is package name, default output directory for generated sources will be ``${basedir}/target/generated-sources/viewmodels``
+You can define as many language files as you want, but these need to be separated into distinct packages, therefore for defining such many language files for compilation there is a properties list where key value becomes file name and value is package name, default output directory for generated sources will be ``${basedir}/target/generated-sources/viewmodels``. The default source directory for model files is ``${basedir}/src/main/viewmodels``. These default parameters of plugin can be changed at configuration level by providing new configuration in ``outputDir`` element and in ``sourceDir`` element. It is possible also to define default package in ``defaultPackage`` configuration element.
  
