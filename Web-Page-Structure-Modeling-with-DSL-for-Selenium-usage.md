@@ -58,3 +58,32 @@ Locators can contain special placeholders - $#parameter#$ , you can use as many 
 Example placeholder in xpath locator:
 
     SchoolType:LBL(xpath=''//a[text()='$#schoolType#$' and contains(@href,'/confirmed')]'');
+
+Above locator will turn into Java class as below:
+
+```
+package com.scripter.nk.custom;
+import com.po.pageobjects.*;
+import java.util.HashMap;
+import org.openqa.selenium.By;
+
+public class SchoolType_LBL<T> {
+
+    public T value;
+    public By locator;
+    public String locatorString;
+
+    HashMap<String,String> valuesMap = new HashMap<String,String>();
+
+    public SchoolType_LBL(String loc){ locatorString = loc;};
+
+    public By getLocator( String schoolType)
+    {
+        valuesMap.clear();
+        valuesMap.put("$#schoolType#$",schoolType);
+        String tempLocator = STemplate.applyMapping(valuesMap,locatorString);
+        locator = By.xpath(tempLocator);
+        return locator;
+    }       
+}
+```
