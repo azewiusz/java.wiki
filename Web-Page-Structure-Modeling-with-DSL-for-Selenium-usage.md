@@ -130,7 +130,7 @@ They are not determinig final type of locator field but are rather helper types 
 Will turn into ``RETAILER_FEEDBACK_PAGE_NVS`` class with field ``ContactLead_DDL`` and additionally there will be created public Enum as below:
 
 ```java
-package com.leadit.enums;
+package com.test.enums;
 
  public enum ContactLeadEnum  {
         Y("Y"),N("N");
