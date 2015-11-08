@@ -124,8 +124,8 @@ They are not determinig final type of locator field but are rather helper types 
 
 ```
 (RETAILER_FEEDBACK_PAGE_NVS) inherits (HOME_PAGE) {
-
-	ContactLead:DDL(id=''ctl00_ContentPlaceHolder_ctl00_CCODE_DDL_RFB_CONTACT_PROSPECT'', enum=(,Y,N) );
+      ContactLead:DDL(id=''ctl00_ContentPlaceHolder_ctl00_CCODE_DDL_RFB_CONTACT_PROSPECT'', enum=(,Y,N) );
+}
 ```
 Will turn into ``RETAILER_FEEDBACK_PAGE_NVS`` class with field ``ContactLead_DDL`` and additionally there will be created public Enum as below:
 
