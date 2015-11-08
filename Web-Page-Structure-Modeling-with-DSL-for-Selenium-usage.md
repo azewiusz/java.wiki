@@ -119,6 +119,41 @@ Basic inheritance from view to view is possible, we only need to define View tha
 }
 ```
 
+We can also define enums inside locator, these enums will serve as distinct value holders for set of values.
+They are not determinig final type of locator field but are rather helper types that will inherit type name from locator name/id suffixed with Enum keyword. SO for instance below definition of enum:
+
+```
+(RETAILER_FEEDBACK_PAGE_NVS) inherits (HOME_PAGE) {
+
+	ContactLead:DDL(id=''ctl00_ContentPlaceHolder_ctl00_CCODE_DDL_RFB_CONTACT_PROSPECT'', enum=(,Y,N) );
+```
+Will turn into ``RETAILER_FEEDBACK_PAGE_NVS`` class with field ``ContactLead_DDL`` and additionally there will be created public Enum as below:
+
+```java
+package com.leadit.enums;
+
+ public enum ContactLeadEnum  {
+        Y("Y"),N("N");
+
+
+        public String code;    
+
+        private ContactLeadEnum(String value) {
+            this.code = code;
+        }
+
+        public Object getValue() {
+            return code;
+        }
+
+        public void setValue(Object val) {
+            this.code = (String) val;
+        }
+
+    }
+```
+This will be a helper class that holds DDL option values as convenient enumeration that can be used from within Java language.
+
 
 
 # Project Setup
