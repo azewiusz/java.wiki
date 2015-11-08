@@ -111,6 +111,15 @@ Now, how accessing of locator code would look like with WebDriver context? see b
 Notice this is cleaner than using raw xpath with concatenation somewhere in the middle of the xpath.
 Additionally when using nk.* auto-completion features of modern IDE will suggest locators enriched with description that comes from JavaDoc added to each locator to express target expression literal like cssSelector or tagName.
 
+Basic inheritance from view to view is possible, we only need to define View that is source of inheritance first in the language model file then use below syntax to force inheritance of fields (this is pushing fields from source view to destination view making clones):
+
+```
+(RETAILER_FEEDBACK_PAGE_NVS) inherits (HOME_PAGE) {
+(...)
+}
+```
+
+
 
 # Project Setup
 
