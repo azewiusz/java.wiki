@@ -154,6 +154,8 @@ package com.test.enums;
 ```
 This will be a helper class that holds DDL option values as convenient enumeration that can be used from within Java language.
 
+As you could see properties of proposed language make possible separation of locators from source code.
+This could be considered as an advantage over plain xpath/cssLocator in code. This way locators as of now can be maintained by external team member responsible mainly for locator strategies for existing application views.We are making step towards true PageObject where less locators is used directly in code.
 
 
 # Project Setup
