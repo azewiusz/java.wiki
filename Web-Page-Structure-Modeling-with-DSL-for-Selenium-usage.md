@@ -104,7 +104,7 @@ Please take a note that above openView method is not used, it is just leftover f
 Now, how accessing of locator code would look like with WebDriver context? see below:
 ```java
  NK_HOME_PAGE nk = new NK_HOME_PAGE();              
- driver.findElement(nk.SchoolLocator.getLocator("ground school"));
+ driver.findElement(nk.SchoolType.getLocator("ground school"));
                 
 ```
 
