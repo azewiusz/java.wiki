@@ -32,7 +32,7 @@ String tableRow = "1",tableColumnHeader = "Year";
 VIEW_PAGE vp = new VIEW_PAGE();
 WebElement element = driver.findElement(vp.TableCell.getLocator(tableRow , tableColumnHeader ));            
 ```
-
+Interested ? - read further.
 There is already solution called PageObjects pattern [a great reading here](http://martinfowler.com/bliki/PageObject.html), Google provides a framework as part of WebDriver package, but this article describes a slightly different approach to accessing WebPage elements. 
 
 # The Idea
