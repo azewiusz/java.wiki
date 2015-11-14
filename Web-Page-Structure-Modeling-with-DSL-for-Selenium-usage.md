@@ -4,8 +4,34 @@ This document is dedicated to Testers and Engineers who cope with complex xpath/
 
 # The Challenge
 
-Imagine youself a locator that is really complex, such an example would be an xpath for accessing HTML table cell where knowing Column label.
+Imagine yourself a locator that is really complex, such an example would be an xpath for accessing HTML table cell where knowing Column label.
+```xpath
+//table[@role='grid']/tbody/tr[1]/td[count(//table[@role='grid']/thead/tr/th[span/text()='Year']/preceding-sibling::*)+1]
+```
+Lets parametrize this xpath a little bit, we want to use ``row`` parameter and ``columnName`` parameter instead of label ``Year``, to do this we replace contents in appropriate places in xpath with special markup for parameter - ``$#row#$`` and ``$#columnName#$``.
 
+```xpath
+//table[@role='grid']/tbody/tr[$#row#$]/td[count(//table[@role='grid']/thead/tr/th[span/text()='$#columnName#$']/preceding-sibling::*)+1]
+```
+
+Lets put this xpath locator into a class by defining structure as below:
+
+```
+(VIEW_PAGE){
+/**
+ Here goes definition of a complex xpath that we want to parametrize
+**/
+TableCell:TXT(xpath=''//table[@role='grid']/tbody/tr[$#tableRow#$]/td[count(//table[@role='grid']/thead/tr/th[span/text()='$#tableColumnHeader#$']/preceding-sibling::*)+1]'');
+
+}
+```
+After compilation to Java class the above fragment will make our xpath accessigle from within WebDriver code:
+
+```java
+String tableRow = "1",tableColumnHeader = "Year";
+VIEW_PAGE vp = new VIEW_PAGE();
+WebElement element = driver.findElement(vp.TableCell.getLocator(tableRow , tableColumnHeader ));            
+```
 
 
 For those readers who are up-to date with current technologies on locator strategies and in general ways of accessing web page elements I can only remind some of existing solutions that in my work were not sophisticated enough to use them in production applications/tests.In my work most challenging so far was encapsulation of quite complex locators into simply looking accessors, preferably parametrized. There is already solution called PageObjects from Google [a great reading here](http://martinfowler.com/bliki/PageObject.html), which allows software engineers to express Web Page structure for use with Unit Tests and not only (page scrapping too). However when I looked closer at it I discovered some deficiencies in possible strategies that user can apply, especially in case of complex locators and heavily anynchronous ajax pages.
