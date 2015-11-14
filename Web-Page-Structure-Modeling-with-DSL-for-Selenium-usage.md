@@ -8,10 +8,10 @@ Imagine yourself a locator that is really complex, such an example would be an x
 ```xpath
 //table[@role='grid']/tbody/tr[1]/td[count(//table[@role='grid']/thead/tr/th[span/text()='Year']/preceding-sibling::*)+1]
 ```
-Lets parametrize this xpath a little bit, we want to use ``row`` parameter and ``columnName`` parameter instead of label ``Year``, to do this we replace contents in appropriate places in xpath with special markup for parameter - ``$#row#$`` and ``$#columnName#$``.
+Lets parametrize this xpath a little bit, we want to use ``tableRow`` parameter and ``tableColumnName`` parameter instead of label ``Year``, to do this we replace contents in appropriate places in xpath with special markup for parameter - ``$#tableRow#$`` and ``$#tableColumnName#$``.
 
 ```xpath
-//table[@role='grid']/tbody/tr[$#row#$]/td[count(//table[@role='grid']/thead/tr/th[span/text()='$#columnName#$']/preceding-sibling::*)+1]
+//table[@role='grid']/tbody/tr[$#tableRow#$]/td[count(//table[@role='grid']/thead/tr/th[span/text()='$#tableColumnHeader#$']/preceding-sibling::*)+1]
 ```
 
 Lets put this xpath locator into a class by defining structure as below:
@@ -25,7 +25,7 @@ TableCell:TXT(xpath=''//table[@role='grid']/tbody/tr[$#tableRow#$]/td[count(//ta
 
 }
 ```
-After compilation to Java class the above fragment will make our xpath accessigle from within WebDriver code:
+After compilation to Java class the above fragment will make our xpath accessible with WebDriver code:
 
 ```java
 String tableRow = "1",tableColumnHeader = "Year";
@@ -33,7 +33,7 @@ VIEW_PAGE vp = new VIEW_PAGE();
 WebElement element = driver.findElement(vp.TableCell.getLocator(tableRow , tableColumnHeader ));            
 ```
 
-There is already solution called PageObjects pattern [a great reading here](http://martinfowler.com/bliki/PageObject.html), even Google provides a framework as part of WebDriver package, but this article describes a slightly different approach to accessing WebPage elements.
+There is already solution called PageObjects pattern [a great reading here](http://martinfowler.com/bliki/PageObject.html), Google provides a framework as part of WebDriver package, but this article describes a slightly different approach to accessing WebPage elements. 
 
 # The Idea
 
