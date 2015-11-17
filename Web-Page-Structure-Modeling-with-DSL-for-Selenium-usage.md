@@ -1,6 +1,6 @@
 # Summary
 
-This document is dedicated to Testers and Engineers who cope with complex xpath/cssSelectors at work. I will present a way to turn raw xpath/cssSelector expressions into parametrised methods in Java using a custom made expression language compiled into Java classes. If you are interested in WebDriver, XPath/Css selectors you are welcome to read this article.
+This document is dedicated to Testers and Engineers who cope with complex xpath/cssSelectors at work. I will present a way to turn raw xpath/cssSelector expressions into parametrised methods in Java using a custom made expression language compiled into Java classes.
 
 # The Challenge
 
@@ -32,8 +32,8 @@ String tableRow = "1",tableColumnHeader = "Year";
 VIEW_PAGE vp = new VIEW_PAGE();
 WebElement element = driver.findElement(vp.TableCell.getLocator(tableRow , tableColumnHeader ));            
 ```
-Interested ? - read further.
-There is already solution called PageObjects pattern [a great reading here](http://martinfowler.com/bliki/PageObject.html), Google provides a framework as part of WebDriver package, but this article describes a slightly different approach to accessing WebPage elements. 
+
+There is already solution called PageObjects pattern [a great reading here](http://martinfowler.com/bliki/PageObject.html), Google provides a framework as part of WebDriver package, but this article describes a slightly different approach to accessing WebPage elements. Interested ? - read further. 
 
 # The Idea
 
